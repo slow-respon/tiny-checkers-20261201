@@ -49,7 +49,7 @@ def ev(b,s):
   elif p==2:t+=175+PK[i]*2;n+=1
   elif p==-1:t-=100+PM[31-i];n+=1
   elif p==-2:t-=175+PK[31-i]*2;n+=1
- return t*s*(48-n)//32
+ return t*s*(1+(24-n)//8)
 T={};N=[0];BUD=25000
 class A(Exception):pass
 def qs(b,s,a,be):
