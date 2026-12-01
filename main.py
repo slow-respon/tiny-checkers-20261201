@@ -50,7 +50,7 @@ def ev(b,s):
   elif p==-1:t-=100+PM[31-i];n+=1
   elif p==-2:t-=175+PK[31-i]*2;n+=1
  return t*s*(1+(24-n)//8)
-T={};N=[0];BUD=25000
+T={};N=[0];BUD=20000;K=[[]for _ in range(16)]
 class A(Exception):pass
 def qs(b,s,a,be):
  v=ev(b,s)
@@ -78,13 +78,18 @@ def sr(b,s,d,a,be):
   tm=e[3]
  ms=gen(b,s)
  if not ms:return-10000-d
- ms.sort(key=lambda m:(m!=tm,-len(m[1]),-sum(175 if abs(b[x])==2 else 100 for x in m[1]),m[0][-1]//4!=(7 if s>0 else 0)))
- bv=-10**9;ao=a;bm=ms[0]
+ ms.sort(key=lambda m:(m!=tm,m not in K[d],-len(m[1]),-sum(175 if abs(b[x])==2 else 100 for x in m[1]),m[0][-1]//4!=(7 if s>0 else 0)))
+ bv=-10**9;ao=a;bm=ms[0];f=1
  for m in ms:
-  v=-sr(ap(b,m,s),-s,d-1,-be,-a)
+  if f:v=-sr(ap(b,m,s),-s,d-1,-be,-a);f=0
+  else:
+   v=-sr(ap(b,m,s),-s,d-1,-a-1,-a)
+   if a<v<be:v=-sr(ap(b,m,s),-s,d-1,-be,-a)
   if v>bv:bv=v;bm=m
   if v>a:a=v
-  if a>=be:break
+  if a>=be:
+   if m not in K[d]:K[d]=[m]+K[d][:1]
+   break
  T[k]=(d,bv,0 if ao<bv<be else 1 if bv>=be else 2,bm)
  return bv
 def sq(i):return "abcdefgh"[(i%4)*2+i//4%2]+str(i//4+1)
@@ -99,7 +104,9 @@ def choose(pos,legal):
   if t in legal:cand.append((m,t))
  if not cand:return legal[0]
  if len(cand)==1:return cand[0][1]
- N[0]=0;T.clear();best=cand[0][1]
+ N[0]=0;T.clear()
+ for k in K:k.clear()
+ best=cand[0][1]
  for d in range(1,13):
   try:
    sc=[]
